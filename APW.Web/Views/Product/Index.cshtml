@@ -1,0 +1,121 @@
+﻿@model IEnumerable<ProductViewModel>
+
+@{
+    ViewData["Title"] = "Product Page";
+}
+
+@functions {
+
+    public string ParImparClase(int numero)
+    {
+        if (numero % 2 == 0)
+            return "par";  
+        else
+            return "impar"; 
+    }
+}
+
+<style>
+    .par {
+        color: blue;
+    }
+
+    .impar {
+        color: red;
+    }
+</style>
+
+<div class="text-center">
+    @foreach (var product in Model)
+    {
+        <div class="product-item">
+            <h2>@product.ProductId - @product.ProductName</h2>
+            <p>Rating: @(product.Rating?.ToString() ?? "No tiene rating")</p>
+        </div>
+    }
+</div>
+
+<hr />
+
+<div class="text-center">
+
+    @foreach (var product in Model)
+    {
+        var ratingValue = product.Rating ?? 0m;
+        var ratingInt = (int)Math.Round(ratingValue);
+
+        <div class="product-item">
+            <h3 class="@ParImparClase(product.ProductId)">
+                @product.ProductId - @product.ProductName
+            </h3>
+
+            <p>Rating: @(product.Rating?.ToString() ?? "No tiene rating")</p>
+
+      
+            @switch (ratingInt)
+            {
+                case <= 25:
+                    <p>Calificación: Muy baja</p>
+                    break;
+                case <= 50:
+                    <p>Calificación: Baja</p>
+                    break;
+                case <= 75:
+                    <p>Calificación: Buena</p>
+                    break;
+                case <= 100:
+                    <p>Calificación: Excelente</p>
+                    break;
+                default:
+                    <p>Calificación: No definida</p>
+                    break;
+            }
+        </div>
+    }
+</div>
+
+<hr />
+
+<div class="text-center">
+  
+    @{
+        var lista = Model.ToList();
+
+     
+        <h3 class="par">Numeros PARES</h3>
+        ;
+        int i = 0;
+        while (i < lista.Count)
+        {
+            var p = lista[i];
+            if (p.ProductId % 2 == 0)
+            {
+                <p class="@ParImparClase(p.ProductId)">
+                    @p.ProductId - @p.ProductName (Rating: @(p.Rating?.ToString() ?? "No tiene rating"))
+                </p>
+                ;
+            }
+            i++;
+        }
+
+        <hr />
+        ;
+
+
+        <h3 class="impar">Numeros IMPARES</h3>
+        ;
+        int j = 0;
+        while (j < lista.Count)
+        {
+            var p = lista[j];
+            if (p.ProductId % 2 != 0)
+            {
+                <p class="@ParImparClase(p.ProductId)">
+                    @p.ProductId - @p.ProductName (Rating: @(p.Rating?.ToString() ?? "No tiene rating"))
+                </p>
+                ;
+            }
+            j++;
+        }
+    }
+</div>
