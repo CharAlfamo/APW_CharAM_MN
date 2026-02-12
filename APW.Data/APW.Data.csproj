@@ -18,4 +18,13 @@
     </PackageReference>
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\APW.Models\APW.Models.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="MYSQL\" />
+    <Folder Include="Mongo\" />
+  </ItemGroup>
+
 </Project>

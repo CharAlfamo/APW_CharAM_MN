@@ -1,4 +1,6 @@
 using APW.Architecture;
+using APW.Architecture.Providers;
+using APW.Models;
 using APW.Web.Models;
 using APW.Web.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -6,23 +8,22 @@ using System.Diagnostics;
 
 namespace APW.Web.Controllers
 {
-    public class ProductController : Controller
+    public class ProductController : APWControllerBase
     {
-        private readonly ILogger<ProductController> _logger;
-        private readonly IWrapperServiceProvider _serviceProvider;
-        private readonly IRestProvider _restProvider;
-
-        public ProductController(ILogger<ProductController> logger, IWrapperServiceProvider serviceProvider, IRestProvider restProvider)
+        public ProductController(ILogger<ProductController> logger, IWrapperServiceProvider serviceProvider)
+        : base(logger, serviceProvider)
         {
-            _logger = logger;
-            _serviceProvider = serviceProvider;
-            _restProvider = restProvider;
+
         }
-        
+
         public async Task<IActionResult> Index()
         {
-            var data = await _serviceProvider.GetDataAsync<IEnumerable<ProductViewModel>>("https://localhost:7023/ProductApi");
-            return View(data);
+            return View(await GetAsync("https://localhost:7023/ProductApi"));
+        }
+
+        public async Task<IActionResult> Save([FromBody] ProductViewModel model)
+        {
+            return View(await PostAsync<ProductViewModel>("https://localhost:7023/ProductApi", model ));
         }
     }
 }

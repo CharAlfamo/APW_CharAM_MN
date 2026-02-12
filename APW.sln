@@ -13,6 +13,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "APW.Architecture", "APW.Arc
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "APW.Data", "APW.Data\APW.Data.csproj", "{FE3AD1D2-9758-405A-BF9B-3B5392FD9710}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "APW.Business", "APW.Business\APW.Business.csproj", "{72981A8F-E24E-4FDB-9A6E-5E8E8FC31C52}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "APW.ProductApi", "APW.TodoApi\APW.ProductApi.csproj", "{A88C06C2-E22E-4B67-978F-72A6034C5A53}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +43,14 @@ Global
 		{FE3AD1D2-9758-405A-BF9B-3B5392FD9710}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FE3AD1D2-9758-405A-BF9B-3B5392FD9710}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FE3AD1D2-9758-405A-BF9B-3B5392FD9710}.Release|Any CPU.Build.0 = Release|Any CPU
+		{72981A8F-E24E-4FDB-9A6E-5E8E8FC31C52}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{72981A8F-E24E-4FDB-9A6E-5E8E8FC31C52}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{72981A8F-E24E-4FDB-9A6E-5E8E8FC31C52}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{72981A8F-E24E-4FDB-9A6E-5E8E8FC31C52}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A88C06C2-E22E-4B67-978F-72A6034C5A53}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A88C06C2-E22E-4B67-978F-72A6034C5A53}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A88C06C2-E22E-4B67-978F-72A6034C5A53}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A88C06C2-E22E-4B67-978F-72A6034C5A53}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

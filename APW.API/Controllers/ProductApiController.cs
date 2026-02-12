@@ -1,29 +1,39 @@
-using APW.Data.Models;
-using APW.Data.Repositories;
+using APW.Architecture.Providers;
+using APW.Business;
 using APW.Models;
 using Microsoft.AspNetCore.Mvc;
-
+using Microsoft.Extensions.Logging;
+using System.Numerics;
 namespace APW.API.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class ProductApiController : ControllerBase
+    public class ProductApiController(ILogger<ProductApiController> logger, IProductBusiness business) : ApiControllerBase
     {
+        private readonly ILogger<ProductApiController> _logger = logger;
 
-        private readonly ILogger<ProductApiController> _logger;
-        private readonly IProductRepository _productRepository;
-
-        public ProductApiController(ILogger<ProductApiController> logger, IProductRepository productRepository)
+        ///<summary>
+        /// Retrieves a collection of products asynchronously.
+        /// </summary>
+        /// <remarks>This method fetches the list of products by invoking the business logic layer. The
+        /// returned collection may be empty if no products are available. </remarks>
+        /// <returns>A task that represents the asynchronous operation. The task result contains an IEnumerable{T} of Product
+        /// objects .< /returns>
+        [HttpGet]
+        public async Task<ComplexObject> Get()
         {
-            _logger = logger;
-            _productRepository = productRepository;
+            _logger.LogInformation("Getting products from ProductApiController");
+            var results = await business.GetProductsAsync();
+            return CreateComplexObject<Product>(results);
         }
-
-        [HttpGet(Name = "GetProducts")]
-        public async Task<IActionResult> Get()
+        [HttpPost]
+        public async Task<ComplexObject> Save([FromBody] string complex)
         {
-            var products = await _productRepository.GetAllAsync();
-            return Ok(products);
+
+            _logger.LogInformation("Getting products from ProductApiController");
+            var product = JsonProvider.DeserializeSimple<Product>(complex);
+            var results = await business.CreateProductAsync(product);
+            return CreateComplexObject(results);
         }
     }
 }

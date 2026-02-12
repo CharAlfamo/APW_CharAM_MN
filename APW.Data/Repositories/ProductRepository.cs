@@ -1,31 +1,27 @@
-﻿using APW.Data.Models;
-using Microsoft.EntityFrameworkCore;
+﻿using APW.Data.MSSQL;
+using APW.Models;
+using PAW3.Data.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace APW.Data.Repositories
-{
-    public class ProductRepository : IProductRepository
+namespace APW.Data.Repositories;
+    public interface IProductRepository : IRepositoryBase<Product> 
     {
-        private readonly ProductDbContext _context;
+        Task<bool> UpsertAsync(Product entity, bool isUpdating);
+        Task<bool> CreateAsync(Product entity);
+        Task<bool> DeleteAsync(Product entity);
+        Task<IEnumerable<Product>> ReadAsync();
+        Task<Product> FindAsync(int id);
+        Task<bool> UpdateAsync(Product entity);
+        Task<bool> UpdateManyAsync(IEnumerable<Product> entities);
+        Task<bool> ExistsAsync(Product entity);
 
-        public ProductRepository(ProductDbContext context)
-        {
-            _context = context;
-        }
-
-        public async Task<List<Product>> GetAllAsync()
-        {
-            return await _context.Products.AsNoTracking().ToListAsync();
-        }
-
-        public async Task<Product?> GetByIdAsync(int id)
-        {
-            return await _context.Products.AsNoTracking()
-                .FirstOrDefaultAsync(p => p.ProductId == id);
-        }
     }
-}
+
+    public class ProductRepository(ProductDbContext context) : RepositoryBase<Product>(context), IProductRepository
+    {
+    }
+
