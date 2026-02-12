@@ -1,0 +1,13 @@
+﻿@APW.ProductAPI_HostAddress = https://localhost:7289
+
+POST {{APW.ProductAPI_HostAddress}}/Productitems
+Content-Type: application/json
+
+{
+  "name": "Tacos",
+
+  "type": "Birria"
+
+}
+
+###

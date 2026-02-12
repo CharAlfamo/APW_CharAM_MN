@@ -15,6 +15,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "APW.Data", "APW.Data\APW.Da
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "APW.Business", "APW.Business\APW.Business.csproj", "{72981A8F-E24E-4FDB-9A6E-5E8E8FC31C52}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "APW.ProductAPI", "APW.ProductAPI\APW.ProductAPI.csproj", "{9CAE9098-1A47-4557-9C77-F02ABFA18387}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -45,6 +47,10 @@ Global
 		{72981A8F-E24E-4FDB-9A6E-5E8E8FC31C52}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{72981A8F-E24E-4FDB-9A6E-5E8E8FC31C52}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{72981A8F-E24E-4FDB-9A6E-5E8E8FC31C52}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9CAE9098-1A47-4557-9C77-F02ABFA18387}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9CAE9098-1A47-4557-9C77-F02ABFA18387}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9CAE9098-1A47-4557-9C77-F02ABFA18387}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9CAE9098-1A47-4557-9C77-F02ABFA18387}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
